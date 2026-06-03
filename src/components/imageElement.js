@@ -1,5 +1,3 @@
-//imageElement.js
-
 import { LitElement, html, unsafeCSS } from "lit";
 import tailwind from "../style.css?inline";
 import { generateMeme } from "../utils/save.js";
@@ -57,7 +55,6 @@ export class ImageElement extends LitElement {
     this._measureCanvas = document.createElement("canvas");
   }
 
-  // fix _calcFitSize — was measuring with Impact, now uses Cordia UPC
   _calcFitSize(text, maxCqw = 97, baseCqw = 12) {
     if (!text) return baseCqw;
     const ctx = this._measureCanvas.getContext("2d");
@@ -68,7 +65,7 @@ export class ImageElement extends LitElement {
     const maxPx = containerPx * (maxCqw / 100);
     const sizePx = containerPx * (baseCqw / 100);
 
-    ctx.font = `700 ${sizePx}px "Cordia UPC", serif`; // ← correct font
+    ctx.font = `700 ${sizePx}px "Cordia UPC", serif`;
     const textPx = ctx.measureText(text).width;
 
     if (textPx <= maxPx) return baseCqw;
